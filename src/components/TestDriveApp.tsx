@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BatteryCharging,
+  Car,
   CheckCircle2,
   ClipboardList,
   Gauge,
@@ -51,6 +52,29 @@ export function TestDriveApp({ observations, onAdd, onCycleStatus }: TestDriveAp
 
   return (
     <div className="space-y-4">
+      {/* active vehicle selector — top */}
+      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-aurion-50 text-aurion-600">
+          <Car size={20} />
+        </span>
+        <label className="min-w-0 flex-1">
+          <span className="block text-[11px] font-bold uppercase tracking-wide text-slate-400">
+            Aktiver Prototyp
+          </span>
+          <select
+            value={vehicle}
+            onChange={(e) => setVehicle(e.target.value)}
+            className="w-full cursor-pointer truncate bg-transparent text-sm font-semibold text-ink outline-none"
+          >
+            {vehicles.map((v) => (
+              <option key={v} value={v}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
       {/* tabs */}
       <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-200/70 p-1 text-sm font-semibold">
         <button
@@ -103,20 +127,6 @@ export function TestDriveApp({ observations, onAdd, onCycleStatus }: TestDriveAp
                 </button>
               ))}
             </div>
-          </Field>
-
-          <Field label="Fahrzeug / Prototyp">
-            <select
-              value={vehicle}
-              onChange={(e) => setVehicle(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-aurion-500 focus:ring-4 focus:ring-aurion-100"
-            >
-              {vehicles.map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))}
-            </select>
           </Field>
 
           <Field label={`Geschwindigkeit · ${speed} km/h`}>
