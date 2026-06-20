@@ -1,13 +1,13 @@
 import { Clock, Gauge, Lightbulb, ListChecks, ShieldCheck, TriangleAlert } from 'lucide-react';
-import type { ProblemReport } from '../types';
+import type { TestObservation } from '../types';
 
 interface InsightPanelProps {
-  reports: ProblemReport[];
+  observations: TestObservation[];
 }
 
-export function InsightPanel({ reports }: InsightPanelProps) {
-  const open = reports.filter((r) => r.status === 'Offen').length;
-  const inProgress = reports.filter((r) => r.status === 'In Bearbeitung').length;
+export function InsightPanel({ observations }: InsightPanelProps) {
+  const critical = observations.filter((o) => o.rating === 'Kritisch').length;
+  const inAnalysis = observations.filter((o) => o.status === 'In Analyse').length;
 
   return (
     <div className="space-y-4">
@@ -16,11 +16,12 @@ export function InsightPanel({ reports }: InsightPanelProps) {
           Proof of Concept
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
-          Vom Shopfloor-Problem zur App – in Stunden statt Monaten
+          Von der Teststrecke ins Logbuch – ohne Papier und Medienbruch
         </h1>
         <p className="mt-3 text-base leading-7 text-slate-600">
-          Thomas kennt die kleinen Störungen am Band genau. Mit einem LLM-Entwicklungsagenten
-          wurde aus seiner Idee dieser klickbare Prototyp – ganz ohne Entwicklerteam.
+          Thomas erprobt Prototyp-Fahrzeuge und kennt jede Auffälligkeit. Mit einem
+          LLM-Entwicklungsagenten wurde aus seiner Idee dieser klickbare Prototyp – ganz ohne
+          Entwicklerteam.
         </p>
       </div>
 
@@ -28,31 +29,32 @@ export function InsightPanel({ reports }: InsightPanelProps) {
         <StoryRow
           icon={<TriangleAlert size={18} className="text-gold" />}
           title="Das Problem"
-          text="Fehlendes Material, Qualitätsauffälligkeiten, unklare Infos – einzeln klein, in Summe teuer."
+          text="Beobachtungen auf der Teststrecke landen auf Papier, Diktiergerät und in Köpfen – schwer auswertbar."
         />
         <StoryRow
           icon={<Lightbulb size={18} className="text-aurion-600" />}
           title="Die Idee"
-          text="Störungen direkt vor Ort am Smartphone erfassen, kategorisieren, auswerten."
+          text="Manöver, Fahrzeug, Bedingungen und Bewertung direkt vor Ort strukturiert erfassen."
         />
         <StoryRow
           icon={<ListChecks size={18} className="text-signal" />}
           title="Der Wert"
-          text="Sichtbar, testbar, diskutierbar – statt monatelang im IT-Backlog zu warten."
+          text="Auffälligkeiten sofort sichtbar, nachverfolgbar und für das Management zeigbar."
         />
       </div>
 
       <div className="grid grid-cols-3 gap-2.5">
-        <Kpi icon={<Gauge size={16} />} value={String(open)} label="Offen" />
-        <Kpi icon={<Clock size={16} />} value={String(inProgress)} label="In Arbeit" />
-        <Kpi icon={<ListChecks size={16} />} value={String(reports.length)} label="Gesamt" />
+        <Kpi icon={<TriangleAlert size={16} />} value={String(critical)} label="Kritisch" />
+        <Kpi icon={<Clock size={16} />} value={String(inAnalysis)} label="In Analyse" />
+        <Kpi icon={<Gauge size={16} />} value={String(observations.length)} label="Gesamt" />
       </div>
 
       <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">
         <ShieldCheck size={18} className="mt-0.5 shrink-0 text-slate-400" />
         <span>
           <span className="font-semibold text-slate-700">Governance:</span> POC, noch nicht produktiv.
-          Vor dem Einsatz bleiben Review, Datenschutz und Sicherheit entscheidend.
+          Erprobungsdaten unterliegen Geheimhaltung – vor dem Einsatz bleiben Review, Datenschutz und
+          Sicherheit entscheidend.
         </span>
       </div>
     </div>

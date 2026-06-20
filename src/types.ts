@@ -1,13 +1,15 @@
-export type Priority = 'Niedrig' | 'Mittel' | 'Hoch' | 'Kritisch';
-export type ReportStatus = 'Offen' | 'In Bearbeitung' | 'Erledigt';
+export type Rating = 'i.O.' | 'Auffällig' | 'Kritisch';
+export type Weather = 'Trocken' | 'Nass' | 'Schnee' | 'Hitze';
+export type ObsStatus = 'Neu' | 'In Analyse' | 'Geklärt';
 
-export interface ProblemReport {
+export interface TestObservation {
   id: string;
-  category: string;
-  station: string;
-  description: string;
-  priority: Priority;
-  status: ReportStatus;
+  vehicle: string;
+  maneuver: string;
+  weather: Weather;
+  speed: number;
+  note: string;
+  rating: Rating;
+  status: ObsStatus;
   createdAt: number;
-  photo?: boolean;
 }

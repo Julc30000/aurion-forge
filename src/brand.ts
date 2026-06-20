@@ -1,9 +1,9 @@
 export const brand = {
   company: 'AURION',
   companyLong: 'AURION Mobility Group',
-  product: 'ShopFloor Notify',
-  productClaim: 'Störungen direkt vor Ort melden',
-  division: 'Produktionssystem · Werk Leipzig',
+  product: 'TestDrive Log',
+  productClaim: 'Erprobungsfahrten direkt vor Ort dokumentieren',
+  division: 'Fahrzeugerprobung · Testgelände',
   agentNote: 'POC erstellt mit LLM-Entwicklungsagent',
   // Fictional company — used only for an academic seminar demo.
   disclaimer:

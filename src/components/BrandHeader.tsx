@@ -1,4 +1,4 @@
-import { Factory, ShieldCheck } from 'lucide-react';
+import { FlaskConical, ShieldCheck } from 'lucide-react';
 import { brand } from '../brand';
 
 export function BrandHeader() {
@@ -17,7 +17,7 @@ export function BrandHeader() {
                 {brand.company}
               </span>
               <span className="rounded bg-electric/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.2em] text-electric">
-                Produktion
+                Erprobung
               </span>
             </div>
             <p className="text-xs font-medium text-slate-400">{brand.division}</p>
@@ -36,7 +36,7 @@ export function BrandHeader() {
 function BrandMark() {
   return (
     <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-aurion-500 to-electric shadow-brand">
-      <Factory size={22} className="text-[#081320]" />
+      <FlaskConical size={22} className="text-[#081320]" />
     </span>
   );
 }

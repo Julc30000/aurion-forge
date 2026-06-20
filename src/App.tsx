@@ -2,22 +2,22 @@ import { useState } from 'react';
 import { BrandHeader } from './components/BrandHeader';
 import { InsightPanel } from './components/InsightPanel';
 import { PhoneFrame } from './components/PhoneFrame';
-import { ShopfloorApp } from './components/ShopfloorApp';
+import { TestDriveApp } from './components/TestDriveApp';
 import { brand } from './brand';
-import { seedReports } from './data/shopfloor';
-import type { ProblemReport, ReportStatus } from './types';
+import { seedObservations } from './data/testdrive';
+import type { ObsStatus, TestObservation } from './types';
 
-const statusCycle: ReportStatus[] = ['Offen', 'In Bearbeitung', 'Erledigt'];
+const statusCycle: ObsStatus[] = ['Neu', 'In Analyse', 'Geklärt'];
 
 export function App() {
-  const [reports, setReports] = useState<ProblemReport[]>(seedReports);
+  const [observations, setObservations] = useState<TestObservation[]>(seedObservations);
 
-  function addReport(data: Omit<ProblemReport, 'id' | 'status' | 'createdAt'>) {
-    setReports((current) => [
+  function addObservation(data: Omit<TestObservation, 'id' | 'status' | 'createdAt'>) {
+    setObservations((current) => [
       {
         ...data,
-        id: `r-${Date.now()}`,
-        status: 'Offen',
+        id: `obs-${Date.now()}`,
+        status: 'Neu',
         createdAt: Date.now(),
       },
       ...current,
@@ -25,11 +25,11 @@ export function App() {
   }
 
   function cycleStatus(id: string) {
-    setReports((current) =>
-      current.map((r) =>
-        r.id === id
-          ? { ...r, status: statusCycle[(statusCycle.indexOf(r.status) + 1) % statusCycle.length] }
-          : r,
+    setObservations((current) =>
+      current.map((o) =>
+        o.id === id
+          ? { ...o, status: statusCycle[(statusCycle.indexOf(o.status) + 1) % statusCycle.length] }
+          : o,
       ),
     );
   }
@@ -40,11 +40,15 @@ export function App() {
 
       <section className="mx-auto grid max-w-5xl items-start gap-10 px-5 py-10 lg:grid-cols-[1fr_390px] lg:px-8">
         <div className="order-2 lg:order-1">
-          <InsightPanel reports={reports} />
+          <InsightPanel observations={observations} />
         </div>
         <div className="order-1 lg:order-2">
           <PhoneFrame title={brand.product}>
-            <ShopfloorApp reports={reports} onAdd={addReport} onCycleStatus={cycleStatus} />
+            <TestDriveApp
+              observations={observations}
+              onAdd={addObservation}
+              onCycleStatus={cycleStatus}
+            />
           </PhoneFrame>
         </div>
       </section>
